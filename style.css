@@ -326,3 +326,18 @@ button.calc-processing::after {
         font-size: 15px;
     }
 }
+
+/* Убираем синий фон ТОЛЬКО при касании пальцем */
+*:active {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+/* Но оставляем красивую обводку, если человек нажимает Tab на клавиатуре */
+button:focus-visible,
+input:focus-visible,
+.activity-card:focus-visible,
+.toggle-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    /* Используем наш акцентный цвет вместо синего браузера */
+    outline-offset: 2px;
+}
