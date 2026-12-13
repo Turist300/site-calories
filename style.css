@@ -1,0 +1,328 @@
+/* СБРОС */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ПЕРЕМЕННЫЕ ТЕМЫ */
+:root {
+    --bg-body-light: #f4f7f6;
+    --bg-card-light: #ffffff;
+    --text-dark: #3E2723;
+    --accent: #FFB347;
+    --border-light: #e0e0e0;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme {
+    --bg-body-light: #1a1a2e;
+    --bg-card-light: #16213e;
+    --text-dark: #e94560;
+    --accent: #e62620;
+    --border-light: #2a2a4a;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* ОСНОВНЫЕ СТИЛИ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body-light);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.progress-bar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 9999;
+    background: transparent;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #ff8c42);
+    transition: width 0.5s ease-out;
+}
+
+.container {
+    background: var(--bg-card-light);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow);
+    width: 100%;
+    max-width: 500px;
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    border-radius: 34px;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    border-radius: 50%;
+    transition: .4s;
+}
+
+input:checked+.slider {
+    background-color: var(--accent);
+}
+
+input:focus+.slider {
+    box-shadow: 0 0 1px var(--accent);
+}
+
+input:checked+.slider:before {
+    transform: translateX(26px);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input {
+    padding: 15px;
+    border: 2px solid var(--border-light);
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 179, 71, 0.2);
+}
+
+.toggle-group {
+    display: flex;
+    gap: 10px;
+}
+
+.toggle-btn {
+    padding: 12px 20px;
+    border: 2px solid var(--border-light);
+    border-radius: 12px;
+    background: #f9f9f9;
+    cursor: pointer;
+    flex-grow: 1;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.toggle-btn.active {
+    background-color: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.toggle-btn input {
+    display: none;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.activity-card {
+    padding: 18px;
+    border: 2px dashed transparent;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: linear-gradient(white, #fafafa);
+}
+
+.activity-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 10px 20px rgba(255, 179, 71, 0.15);
+    transform: translateY(-5px);
+}
+
+.activity-card span {
+    display: block;
+    font-weight: bold;
+}
+
+.activity-card small {
+    font-size: 0.8em;
+    color: #777;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-grow: 1;
+    transition: transform 0.2s;
+}
+
+#reset-btn {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+#reset-btn:hover {
+    background-color: #d0d0d0;
+}
+
+button[type="submit"] {
+    background-color: var(--accent);
+    color: white;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+}
+
+button.calc-processing::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#result {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(120deg, #FFFDD0, #FFFAF0);
+    border-left: 6px solid var(--accent);
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error-message {
+    background-color: #ffebee !important;
+    color: red !important;
+    border-left-color: red !important;
+}
+
+/* АДАПТИВ */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    button {
+        font-size: 15px;
+    }
+}
