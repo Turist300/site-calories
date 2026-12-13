@@ -16,12 +16,12 @@
 }
 
 .dark-theme {
-    --bg-body-light: #1a1a2e;
-    --bg-card-light: #16213e;
-    --text-dark: #e94560;
-    --accent: #e62620;
-    --border-light: #2a2a4a;
-    --shadow: rgba(0, 0, 0, 0.5);
+    --bg-body-light: #121212;
+    --bg-card-light: #1a1f2e;
+    --text-dark: #e0e0e0;
+    --accent: #ffb347;
+    --border-light: #2c313a;
+    --shadow: rgba(0, 0, 0, 0.4);
 }
 
 /* ОСНОВНЫЕ СТИЛИ */
